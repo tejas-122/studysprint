@@ -135,6 +135,7 @@ export function summarize(sessions, goalHours, today) {
     weeklyMinutes,
     weeklyCount,
     weeklyDays: weeklyDates.size,
+    weeklyDates,
     targetMinutes,
     remainingMinutes,
     progress: remainingMinutes === 0 ? 100 : Math.min(99, Math.floor(weeklyMinutes / targetMinutes * 100)),

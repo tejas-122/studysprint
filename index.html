@@ -4,15 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Log your study sessions, spot subjects that need revision, and track your weekly goal.">
-  <meta name="theme-color" content="#fafaf7">
+  <meta name="theme-color" content="#faf8f5">
   <title>StudySprint · Smart Study Planner</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M8 7h7m-7 4h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.4 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+    <symbol id="i-saved" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2.5"/><path d="m8 10 3 3 5-6M12 17v4m-4 0h8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="i-dip" viewBox="0 0 24 24"><path d="m2 6 7 7 4-4 9 9m-7 0h7v-7"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2.5 6 2.5 8 0 .7-.6 1-1.5 1H5c-1 0-1.5-.3-1.5-1C3.5 15 6 14 6 9Zm4 12q2 2 4 0"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 32 36">
+      <path fill="#ff6632" d="M13 1c2 7-4 11-5 15-2-2-2-4-2-5C-5 24 5 35 16 35S37 23 26 9c0 3-2 5-3 5C22 8 18 3 13 1Z"/>
+      <path fill="#ffbe45" d="M16 15c1 5-6 7-6 12 0 9 14 9 14 0 0-3-1-5-3-7 0 2-1 3-2 3 0-3-1-6-3-8Z"/>
+    </symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5m9-5v5m-13 2.5h17"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -21,78 +32,71 @@
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="#overview" aria-label="StudySprint overview">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <img src="./favicon.svg" width="38" height="38" alt="">
         <strong>StudySprint</strong>
       </a>
       <nav class="navigation" aria-label="StudySprint">
-        <a class="nav-link" href="#overview" aria-current="location">Overview</a>
-        <a class="nav-link" href="#history">Session history</a>
+        <a class="nav-link" href="#overview" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Overview</a>
+        <a class="nav-link" href="#history"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Session history</a>
       </nav>
-      <p class="local-note" id="local-note"><span class="local-dot" aria-hidden="true"></span>Saved on this device</p>
+      <p class="local-note" id="local-note"><svg class="icon" aria-hidden="true"><use href="#i-saved"/></svg>Saved on this device</p>
     </div>
   </header>
 
   <main class="page" id="main">
     <section id="overview" class="overview" aria-labelledby="page-title">
       <div class="page-heading">
-        <div><h1 id="page-title">Study overview</h1><p class="date-line"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="date-range"></span></p></div>
+        <div>
+          <h1 id="page-title">Study overview<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M5 13Q7 5 8 3m5 15L26 7m-9 18 11-1" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"/></svg></h1>
+          <p class="date-line"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="date-range"></span><span class="date-period">Last 7 days</span></p>
+        </div>
         <button class="button primary" type="button" data-action="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Log session</button>
       </div>
       <p class="storage-warning" id="storage-warning" role="status" hidden>Browser storage is unavailable. Changes are kept while this page stays open.</p>
 
-      <div class="summary">
-        <section class="summary-item time-summary" aria-labelledby="time-heading">
-          <h2 id="time-heading">Study time</h2>
-          <p class="metric-value" id="weekly-minutes">0m</p>
-          <p class="metric-detail" id="weekly-activity"></p>
-        </section>
-
-        <section class="summary-item goal-summary" aria-labelledby="goal-heading">
-          <div class="summary-heading">
-            <h2 id="goal-heading">Weekly goal</h2>
-            <button class="text-button edit-goal" type="button" data-action="goal"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit goal</button>
-          </div>
-          <p class="goal-value"><strong id="goal-percent">0%</strong><span id="weekly-target">of 8h</span></p>
-          <div class="goal-progress" id="goal-progress" role="progressbar" aria-label="Weekly study goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-fill"></span></div>
-          <p class="metric-detail" id="goal-remaining"></p>
-        </section>
-
-        <section class="summary-item streak-summary" aria-labelledby="streak-heading">
-          <h2 id="streak-heading">Study streak</h2>
-          <p class="metric-value" id="streak-title">0 days</p>
-          <p class="metric-detail" id="streak-detail"></p>
-        </section>
-      </div>
-
       <div class="dashboard">
-        <section class="chart-panel" aria-labelledby="chart-heading">
-          <div class="section-heading"><h2 id="chart-heading">Time by subject</h2><p>Last 7 days</p></div>
-          <div class="chart" id="chart"></div>
+        <section class="panel goal-panel" aria-labelledby="goal-heading">
+          <div class="goal-heading">
+            <h2 id="goal-heading">Weekly goal</h2>
+            <button class="icon-button edit-goal" type="button" data-action="goal" aria-label="Edit goal" title="Edit goal"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+          </div>
+          <p class="goal-value"><strong id="weekly-minutes">0m</strong><span id="weekly-target"></span></p>
+          <img class="fox" src="./study-fox.webp" width="1536" height="1024" alt="" fetchpriority="high">
+          <div class="progress-group">
+            <div class="goal-progress" id="goal-progress" role="progressbar" aria-label="Weekly study goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-fill"></span></div>
+            <div class="progress-caption"><span id="goal-remaining"></span><strong id="goal-percent"></strong></div>
+          </div>
         </section>
 
-        <div class="insights">
-          <section aria-labelledby="alert-heading">
-            <div class="section-heading"><h2 id="alert-heading">Smart alerts</h2></div>
-            <div class="alert-list" id="alerts" aria-live="polite"></div>
-          </section>
-          <section class="confidence-panel" aria-labelledby="confidence-heading">
-            <div class="section-heading"><h2 id="confidence-heading">Lowest confidence</h2><p>All sessions</p></div>
-            <div id="weakest"></div>
-          </section>
-        </div>
+        <section class="panel streak-panel" aria-labelledby="streak-heading">
+          <h2 id="streak-heading">Study streak</h2>
+          <p class="streak-value"><svg class="flame" aria-hidden="true"><use href="#i-flame"/></svg><strong id="streak-title"></strong></p>
+          <ol id="streak-days" aria-label="Study activity for the last seven days"></ol>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-heading">
+          <div class="panel-heading"><h2 id="chart-heading"><svg class="icon" aria-hidden="true"><use href="#i-pie"/></svg>Time by subject</h2><p id="weekly-activity"></p></div>
+          <div id="chart"></div>
+        </section>
+
+        <section class="panel insights" aria-labelledby="alert-heading">
+          <h2 id="alert-heading"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Smart alerts</h2>
+          <div class="alert-list" id="alerts" aria-live="polite"></div>
+          <div id="weakest"></div>
+        </section>
       </div>
     </section>
 
     <section class="history" id="history" aria-labelledby="history-heading">
       <div class="history-header">
-        <div><h2 id="history-heading">Session history</h2><p id="session-count"></p></div>
+        <div class="history-title"><h2 id="history-heading">Session history</h2><p id="session-count"></p></div>
         <div class="history-actions">
           <div class="sample-panel" id="sample-panel" hidden><button type="button" class="text-button" data-action="samples">Clear samples</button></div>
           <button class="button secondary" type="button" data-action="filters" id="filter-toggle" aria-controls="filters" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>Filters<span class="filter-count" id="filter-count" hidden></span></button>
@@ -118,7 +122,7 @@
   <dialog id="session-dialog" aria-labelledby="session-title">
     <form id="session-form">
       <div class="dialog-heading">
-        <div><h2 id="session-title">Log a study session</h2><p>Track what you studied and how it went.</p></div>
+        <div><h2 id="session-title">Log a study session</h2></div>
         <button class="icon-button" type="button" data-action="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="form-fields">
