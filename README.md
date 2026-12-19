@@ -1,6 +1,6 @@
 # StudySprint
 
-[Open the live study planner](https://tejas-122.github.io/studysprint/)
+[Open the live study planner](https://studysprint-1.netlify.app/)
 
 StudySprint is a browser-based study planner for the IAIB 2026 BUILD Education challenge. It helps students see where their study time goes, identify subjects that need revision, and work toward a weekly study goal.
 
@@ -56,7 +56,8 @@ The Node test suite covers the rolling window, calendar boundaries, validation, 
 - **DM Sans** from Fontsource for typography. The [font](dm-sans.woff2) is served locally with its [SIL Open Font License](dm-sans-LICENSE.txt).
 - **Web Storage and Web Locks APIs** for saving data and coordinating writes between tabs in supported browsers.
 - **OpenAI Codex** assisted with development and testing. **OpenAI ImageGen** created the [study fox illustration](study-fox.webp).
-- **Git** for version control, **GitHub** for the public repository, and **GitHub Pages** for hosting.
+- **Git** for version control and **GitHub** for the public repository.
+- **Netlify** hosts the live app shown in the walkthrough. **GitHub Pages** hosts a second deployment.
 - **Node.js and npm** for the local static server and built-in test runner.
 - **Playwright and Chromium** for browser checks, screenshots, and the walkthrough recording.
 - **ElevenLabs** for the final video’s AI voiceover. **Windows Speech Synthesis** provided the draft narration.
